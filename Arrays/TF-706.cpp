@@ -50,3 +50,30 @@ int main(){
     }
     return 0;
 }
+
+/* Brute force approach   */
+#include <iostream>
+#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
+vector<int> towIntersectionarray(vector<int> & nums1 , vector<int>& nums2){
+    vector<int>ans;
+    for(int i = 0; i<nums1.size(); i++){
+      for(int j = 0; i<nums2.size(); i++){
+        if(nums1[i] == nums2[i]){
+            if(find(ans.begin(),ans.end() , nums1[i])==ans.end());
+            ans.push_back(nums1[i]);
+        }
+      }
+    }
+    return ans;
+}
+int main(){
+    vector<int> nums1 = { 1,2,2,3,5};
+    vector<int> nums2 = { 1,2,7};
+    vector<int> ans = towIntersectionarray(nums1,nums2);
+    for(auto value : ans ){
+        cout<< value << " ";
+    }
+    return 0;
+}
